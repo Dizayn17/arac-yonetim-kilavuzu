@@ -379,7 +379,8 @@
       `<option value="${esc(v.id)}" ${value === v.id ? 'selected' : ''}>${esc(v.plate)} · ${esc(v.brand || '')} ${esc(v.model || '')}</option>`).join('')}</select>`;
     if (f.type === 'driver') return `<input ${name} list="driverList" value="${esc(value)}" autocomplete="off">`;
     if (f.type === 'textarea') return `<textarea ${name}>${esc(value)}</textarea>`;
-    return `<input type="${f.type}" ${name} value="${esc(value)}" ${f.type === 'number' ? 'step="any" min="0"' : ''}>`;
+    const extra = f.type === 'number' ? 'step="any" min="0"' : f.type === 'date' ? 'min="1950-01-01" max="2099-12-31"' : '';
+    return `<input type="${f.type}" ${name} value="${esc(value)}" ${extra}>`;
   }
 
   function openForm(id, recordId) {

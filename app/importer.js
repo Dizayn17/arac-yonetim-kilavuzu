@@ -65,7 +65,7 @@
     const m = s.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
     if (m) {
       const [dd, mm, yy] = [Number(m[1]), Number(m[2]), Number(m[3])];
-      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return { date: `${yy}-${pad(mm)}-${pad(dd)}`, rest: clean(s.replace(m[0], '')) };
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31 && yy >= 1950 && yy <= 2099) return { date: `${yy}-${pad(mm)}-${pad(dd)}`, rest: clean(s.replace(m[0], '')) };
     }
     const iso = s.match(/(\d{4})-(\d{2})-(\d{2})/);
     if (iso) return { date: iso[0], rest: clean(s.replace(iso[0], '')) };
